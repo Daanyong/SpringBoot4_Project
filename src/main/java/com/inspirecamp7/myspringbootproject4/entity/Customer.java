@@ -8,12 +8,11 @@ import java.time.LocalDateTime;
 @Entity
 @Table(name = "customers")
 public class Customer {
-    @Id @GeneratedValue(strategy = GenerationType.AUTO)
+    @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
     @Column(nullable = false, unique = true)
     private String customerId;
-
 
     @Column(nullable = false)
     private String customerName;
@@ -22,4 +21,5 @@ public class Customer {
     @CreationTimestamp
     LocalDateTime createdAt = LocalDateTime.now();
 
+//    private String CustomerAddress;
 }
