@@ -67,7 +67,7 @@ public class UserRestController {
     @PatchMapping("/{email}/")
     public UserEntity updateUser(@PathVariable String email,@RequestBody UserEntity userDetail){
         UserEntity userByEmail = getOrElseThrow(userRepository.findByEmail(email));
-        // setter method 호출
+        //setter method 호출
         userByEmail.setName(userDetail.getName());
         return userRepository.save(userByEmail);
     }
@@ -76,9 +76,9 @@ public class UserRestController {
     public ResponseEntity<?> deleteUser(@PathVariable Long id) {
         UserEntity user = getOrElseThrow(userRepository.findById(id));
         userRepository.delete(user);
-        // userRepository.deleteById(id);
+        //userRepository.deleteById(id);
 
-        // return ResponseEntity.ok(user);
+        //return ResponseEntity.ok(user);
         return ResponseEntity.ok("Id = " + id + " User가 삭제 되었습니다.");
     }
 }
