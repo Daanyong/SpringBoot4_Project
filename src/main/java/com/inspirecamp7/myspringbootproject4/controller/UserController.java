@@ -36,11 +36,12 @@ public class UserController {
         return "add-user";
     }
 
+    // 사용자 등록 처리하기
     @PostMapping("/users/adduser")
     public String signUpUser(
             @Valid @ModelAttribute("userForm") UserEntity user,
-            BindingResult bindingResult, Model model) {
-            // 입력 항목 검증 옹류가 있다면 add-user.html 페이지로 포워딩 해라
+            BindingResult bindingResult) {
+            // 입력 항목 검증 오류가 있다면 add-user.html 페이지로 포워딩 해라
             if(bindingResult.hasErrors()) {
                 return "add-user";
             }
@@ -54,7 +55,7 @@ public class UserController {
     @GetMapping("/users/edit/{id}")
     public String showUpdateForm(@PathVariable Long id, Model model) {
         UserEntity user = userRepository.findById(id)
-                .orElseThrow(()-> new IllegalArgumentException("Invalid usern Id: " + id));
+                .orElseThrow(()-> new IllegalArgumentException("Invalid user Id: " + id));
         // DB 정보 포함한 UserEntity를 update-user 페이지에 "userForm"이라는 이름으로 공유
         model.addAttribute("userForm", user);
         return "update-user";
@@ -62,7 +63,7 @@ public class UserController {
 
     // 사용자 수정 처리하기
     @PostMapping("/user/update/{id}")
-    public String udpateUser
+    public String updateUser
             (@PathVariable Long id,
              @Valid @ModelAttribute("userForm") UserEntity user,
              BindingResult bindingResult) {

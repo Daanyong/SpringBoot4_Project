@@ -7,6 +7,7 @@ import lombok.RequiredArgsConstructor;
 import org.apache.catalina.User;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -34,6 +35,8 @@ public class UserRestController {
 
     //User 목록조회
     @GetMapping
+    //Admin Role 사용자만 접근 가능
+    @PreAuthorize("hasAuthority('ROLE_ADMIN')")
     public List<UserEntity> getUsers(){
 //        List<UserEntity> userEntityList = userRepository.findAll();
 //        return userEntityList;
@@ -42,6 +45,8 @@ public class UserRestController {
 
     //Id(PK)로 User 조회
     @GetMapping("/{id}")
+    //User Role 사용자만 접근 가능
+    @PreAuthorize("hasAuthority('ROLE_USER')")
     public UserEntity getUserById(@PathVariable Long id){
         Optional<UserEntity> optionalUser = userRepository.findById(id);
         //orElseThrow(Supplier) T get() : () -> X
@@ -67,7 +72,7 @@ public class UserRestController {
     @PatchMapping("/{email}/")
     public UserEntity updateUser(@PathVariable String email,@RequestBody UserEntity userDetail){
         UserEntity userByEmail = getOrElseThrow(userRepository.findByEmail(email));
-        // setter method 호출
+        //setter method 호출
         userByEmail.setName(userDetail.getName());
         return userRepository.save(userByEmail);
     }
@@ -76,9 +81,15 @@ public class UserRestController {
     public ResponseEntity<?> deleteUser(@PathVariable Long id) {
         UserEntity user = getOrElseThrow(userRepository.findById(id));
         userRepository.delete(user);
-        // userRepository.deleteById(id);
+        //userRepository.deleteById(id);
 
-        // return ResponseEntity.ok(user);
+        //return ResponseEntity.ok(user);
         return ResponseEntity.ok("Id = " + id + " User가 삭제 되었습니다.");
+    }
+
+    //인증없이 접근할 수 있는 메서드
+    @GetMapping("/welcome")
+    public String welcome() {
+        return "Welcome this endpoint is not secure";
     }
 }
