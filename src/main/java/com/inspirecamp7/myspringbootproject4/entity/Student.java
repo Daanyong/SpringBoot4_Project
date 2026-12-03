@@ -22,4 +22,10 @@ public class Student {
 
     @Column(unique = true, nullable = false)
     private String studentNumber;
+
+    @OneToOne(fetch = FetchType.LAZY,
+            mappedBy = "student",
+            cascade = CascadeType.ALL)
+    private StudentDetail studentDetail;
+
 }
