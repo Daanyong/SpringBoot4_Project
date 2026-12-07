@@ -29,4 +29,6 @@ public class Student {
             cascade = CascadeType.ALL)
     private StudentDetail studentDetail;
 
+
+
 }
